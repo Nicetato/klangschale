@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Klangschalen Studio – Sleep &amp; Meditation</title>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --card: #161820;
+      --card-2: #202430;
+      --text: #f1efe9;
+      --muted: #a39f93;
+      --accent: #e0b45a;
+      --ok: #68c9a5;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% -12%, #2a2216 0%, var(--bg) 58%);
+      color: var(--text);
+      padding: 16px 14px 48px;
+    }
+    .app { max-width: 600px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 1.22rem; font-weight: 700; }
+    .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .status {
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .status.on { color: var(--ok); border-color: rgba(104, 201, 165, 0.4); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .row-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, select, input[type="text"] {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    input[type="text"] { cursor: text; min-width: 135px; }
+    button.primary {
+      background: var(--accent);
+      color: #161106;
+      border-color: transparent;
+    }
+    button.active { outline: 2px solid var(--accent); }
+    button.small { padding: 6px 9px; font-size: 0.8rem; border-radius: 9px; }
+    button.danger { color: #ff9b9b; }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seq-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px dashed var(--border);
+      margin-bottom: 10px;
+    }
+    .seq-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .seq-chip.current {
+      border-color: var(--ok);
+      background: rgba(104, 201, 165, 0.14);
+    }
+    .chip-btn {
+      padding: 2px 6px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .filter-btn { padding: 6px 10px; font-size: 0.8rem; border-radius: 999px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .bowl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bowl-card.playing {
+      border-color: var(--accent);
+      background: #241f15;
+    }
+    .bowl-play {
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .bowl-name { font-size: 1rem; font-weight: 700; }
+    .bowl-meta { font-size: 0.73rem; color: var(--muted); }
+    .bowl-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      margin-top: 9px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
+    .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.84rem; color: var(--muted); }
+    .timer { font-variant-numeric: tabular-nums; font-size: 0.88rem; color: var(--muted); }
+    .hint { font-size: 0.77rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Klangschalen Studio</h1>
+        <div class="sub">Oberton-Schwebung · Eigene Reihen · Sleep-Fade</div>
+      </div>
+      <div id="status" class="status">Audio: aus</div>
+    </header>
+
+    <div class="panel">
+      <div class="row">
+        <div class="row-left">
+          <button id="autoBtn" class="primary" type="button">Reihe Start</button>
+          <button id="fadeOutBtn" type="button">Fade-Out</button>
+        </div>
+        <select id="stepSec" aria-label="Abstand zwischen Schlägen">
+          <option value="4500">4.5s / Schale</option>
+          <option value="7000" selected>7.0s / Schale</option>
+          <option value="10000">10s / Schale</option>
+          <option value="14000">14s / Schale</option>
+        </select>
+      </div>
+      <div class="slider-row">
+        <span class="sub">Schwebung</span>
+        <input id="beat" type="range" min="0" max="100" value="45" />
+        <span id="beatVal" class="val">45%</span>
+      </div>
+      <div class="slider-row">
+        <span class="sub">Obertöne</span>
+        <input id="overtones" type="range" min="0" max="100" value="55" />
+        <span id="overtonesVal" class="val">55%</span>
+      </div>
+      <div class="slider-row">
+        <span class="sub">Master</span>
+        <input id="master" type="range" min="0" max="100" value="80" />
+        <span id="masterVal" class="val">80%</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">
+        <span>Eigene Schalen-Reihe</span>
+        <span id="seqCount" class="hint">0 Schalen</span>
+      </div>
+
+      <div id="seqList" class="seq-list"></div>
+
+      <div class="row" style="margin-bottom:8px;">
+        <div class="row-left">
+          <select id="presetSelect" aria-label="Vorlagen">
+            <option value="opening">Vorlage: Öffnung</option>
+            <option value="ground">Vorlage: Erdung (tief)</option>
+            <option value="sleep">Vorlage: Schlaf-Drift</option>
+            <option value="chakra">Vorlage: 7-Schalen-Runde</option>
+          </select>
+          <button id="loadPresetBtn" class="small" type="button">Laden</button>
+          <button id="clearSeqBtn" class="small danger" type="button">Leeren</button>
+        </div>
+        <div class="row-left">
+          <input id="saveName" type="text" placeholder="Name (z.B. Abend)" />
+          <button id="saveSeqBtn" class="small" type="button">Speichern</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-left">
+          <select id="savedSelect" aria-label="Gespeicherte Reihen">
+            <option value="">Gespeicherte Reihen…</option>
+          </select>
+          <button id="loadSavedBtn" class="small" type="button">Öffnen</button>
+          <button id="delSavedBtn" class="small danger" type="button">Löschen</button>
+        </div>
+        <span class="hint">Tippe auf „+ Reihe“</span>
+      </div>
+    </div>
+
+    <div class="panel" style="padding-bottom:6px;">
+      <div class="section-title">
+        <span>Schalen (Tippen = anschlagen)</span>
+        <span id="shownCount" class="hint">10</span>
+      </div>
+      <div id="filters" class="filters"></div>
+      <div id="bowls" class="grid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div class="row-left">
+          <button type="button" data-min="10">10m</button>
+          <button type="button" data-min="20">20m</button>
+          <button type="button" data-min="45">45m</button>
+          <button type="button" id="timerOff">Aus</button>
+        </div>
+        <div id="timerReadout" class="timer">Timer: aus</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOWLS = [
+      { id: "c_root",  group: "Tief",  name: "C · Wurzel-Schale",  freq: 130.81, decay: 11.5 },
+      { id: "d_sac",   group: "Tief",  name: "D · Bronze-Kessel",  freq: 146.83, decay: 11.0 },
+      { id: "e_sol",   group: "Tief",  name: "E · Tiefe Glocke",   freq: 164.81, decay: 10.5 },
+      { id: "f_heart", group: "Mitte", name: "F · Herz-Schale",    freq: 174.61, decay: 10.0 },
+      { id: "g_throat",group: "Mitte", name: "G · Raum-Schale",    freq: 196.00, decay: 9.8  },
+      { id: "a_third", group: "Mitte", name: "A · Stirn-Schale",   freq: 220.00, decay: 9.5  },
+      { id: "b_crown", group: "Hoch",  name: "H · Krone-Schale",   freq: 246.94, decay: 9.0  },
+      { id: "c5_sing", group: "Hoch",  name: "C5 · Sing-Schale",   freq: 261.63, decay: 8.8  },
+      { id: "d5_mist", group: "Hoch",  name: "D5 · Nebel-Metall",  freq: 293.66, decay: 8.2  },
+      { id: "g5_bell", group: "Hoch",  name: "G5 · Feine Zunge",   freq: 392.00, decay: 7.5  }
+    ];
+
+    const PRESETS = {
+      opening: ["c_root", "g_throat", "c5_sing"],
+      ground:  ["c_root", "d_sac", "e_sol", "f_heart"],
+      sleep:   ["c_root", "f_heart", "a_third", "g_throat"],
+      chakra:  ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown"]
+    };
+
+    const STORAGE_KEY = "bowls_sleep_sequences_v1";
+
+    let sequence = [...PRESETS.opening];
+    let activeFilter = "ALL";
+    let seqIndex = 0;
+
+    let ctx = null;
+    let masterGain = null;
+    let reverbWet = null;
+
+    const statusEl = document.getElementById("status");
+    const beatEl = document.getElementById("beat");
+    const overtonesEl = document.getElementById("overtones");
+    const masterEl = document.getElementById("master");
+    const beatVal = document.getElementById("beatVal");
+    const overtonesVal = document.getElementById("overtonesVal");
+    const masterVal = document.getElementById("masterVal");
+    const seqListEl = document.getElementById("seqList");
+    const seqCountEl = document.getElementById("seqCount");
+
+    function createReverbImpulse(audioCtx, seconds = 3.8, decay = 2.4) {
+      const rate = audioCtx.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buf = audioCtx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      return buf;
+    }
+
+    function ensureAudio() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) {
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = Number(masterEl.value) / 100;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = createReverbImpulse(ctx, 4.0, 2.5);
+
+        reverbWet = ctx.createGain();
+        reverbWet.gain.value = 0.42;
+
+        const bus = ctx.createGain();
+        bus.gain.value = 0.85;
+
+        bus.connect(masterGain);
+        bus.connect(convolver);
+        convolver.connect(reverbWet);
+        reverbWet.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        ctx._bowlBus = bus;
+      }
+      if (ctx.state === "suspended") {
+        const b = ctx.createBuffer(1, 1, ctx.sampleRate);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(ctx.destination);
+        s.start(0);
+        ctx.resume();
+      }
+      statusEl.textContent = "Audio: " + ctx.state;
+      statusEl.classList.toggle("on", ctx.state === "running");
+    }
+
+    function strikeBowl(bowlId) {
+      ensureAudio();
+      const bowl = BOWLS.find((b) => b.id === bowlId);
+      if (!bowl) return;
+
+      document.querySelectorAll(".bowl-card").forEach((card) => {
+        card.classList.toggle("playing", card.dataset.id === bowlId);
+      });
+
+      const now = ctx.currentTime;
+      const beatAmt = Number(beatEl.value) / 100;
+      const overAmt = Number(overtonesEl.value) / 100;
+
+      // Typische Klangschalen-Partials (leicht unharmonisch + Schwebungs-Paar)
+      const partials = [
+        { ratio: 1.00,      amp: 0.20, decayMul: 1.00, detuneHz: 0 },
+        { ratio: 1.00,      amp: 0.14, decayMul: 0.96, detuneHz: 0.45 + beatAmt * 2.4 },
+        { ratio: 2.00,      amp: 0.09 * (0.3 + overAmt), decayMul: 0.62, detuneHz: -0.7 },
+        { ratio: 2.756,     amp: 0.07 * overAmt, decayMul: 0.40, detuneHz: 0.9 },
+        { ratio: 4.07,      amp: 0.035 * overAmt, decayMul: 0.24, detuneHz: -1.4 }
+      ];
+
+      partials.forEach((p, idx) => {
+        if (p.amp < 0.003) return;
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        const freq = bowl.freq * p.ratio + p.detuneHz;
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Sanftes Anschwellen (Schlägel-Kontakt statt harte Klicks)
+        const dur = Math.max(2.5, bowl.decay * p.decayMul);
+        const env = ctx.createGain();
+        const attack = idx === 0 ? 0.08 : 0.025;
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(p.amp, now + attack);
+        env.gain.exponentialRampToValueAtTime(0.0003, now + dur);
+
+        osc.connect(env);
+        env.connect(ctx._bowlBus);
+
+        osc.start(now);
+        osc.stop(now + dur + 0.1);
+      });
+    }
+
+    function renderSequence(highlightIdx = -1) {
+      seqCountEl.textContent = sequence.length + (sequence.length === 1 ? " Schale" : " Schalen");
+      seqListEl.innerHTML = "";
+      if (!sequence.length) {
+        seqListEl.innerHTML = '<span class="hint">Noch leer – füge unten Schalen hinzu oder lade eine Vorlage.</span>';
+        return;
+      }
+      sequence.forEach((id, i) => {
+        const b = BOWLS.find((x) => x.id === id);
+        if (!b) return;
+        const chip = document.createElement("div");
+        chip.className = "seq-chip" + (i === highlightIdx ? " current" : "");
+        chip.innerHTML = `
+          <span>${i + 1}. ${b.name.split(" · ")[0]}</span>
+          <button type="button" class="chip-btn" data-move="-1" data-i="${i}">‹</button>
+          <button type="button" class="chip-btn" data-move="1" data-i="${i}">›</button>
+          <button type="button" class="chip-btn" data-del="${i}">×</button>
+        `;
+        seqListEl.appendChild(chip);
+      });
+
+      seqListEl.querySelectorAll("[data-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.i);
+          const j = i + Number(btn.dataset.move);
+          if (j < 0 || j >= sequence.length) return;
+          [sequence[i], sequence[j]] = [sequence[j], sequence[i]];
+          renderSequence();
+        });
+      });
+
+      seqListEl.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sequence.splice(Number(btn.dataset.del), 1);
+          renderSequence();
+        });
+      });
+    }
+
+    function buildFiltersAndBowls() {
+      const groups = ["ALL", "Tief", "Mitte", "Hoch"];
+      const filtersEl = document.getElementById("filters");
+      filtersEl.innerHTML = "";
+      groups.forEach((g) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn" + (g === activeFilter ? " active" : "");
+        b.textContent = g === "ALL" ? "Alle" : g;
+        b.addEventListener("click", () => {
+          activeFilter = g;
+          buildFiltersAndBowls();
+        });
+        filtersEl.appendChild(b);
+      });
+
+      const list = activeFilter === "ALL" ? BOWLS : BOWLS.filter((x) => x.group === activeFilter);
+      document.getElementById("shownCount").textContent = String(list.length);
+
+      const grid = document.getElementById("bowls");
+      grid.innerHTML = "";
+      list.forEach((b) => {
+        const card = document.createElement("div");
+        card.className = "bowl-card";
+        card.dataset.id = b.id;
+        card.innerHTML = `
+          <button type="button" class="bowl-play">
+            <span class="bowl-name">${b.name}</span>
+            <span class="bowl-meta">${b.freq.toFixed(1)} Hz · Ausklang ~${b.decay}s</span>
+          </button>
+          <div class="bowl-actions">
+            <button type="button" class="small add-btn">+ Reihe</button>
+          </div>
+        `;
+        card.querySelector(".bowl-play").addEventListener("click", () => strikeBowl(b.id));
+        card.querySelector(".add-btn").addEventListener("click", () => {
+          sequence.push(b.id);
+          renderSequence();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function getSavedMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function refreshSavedSelect() {
+      const sel = document.getElementById("savedSelect");
+      const map = getSavedMap();
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Gespeicherte Reihen…</option>';
+      Object.keys(map).sort().forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = `${name} (${map[name].length})`;
+        sel.appendChild(opt);
+      });
+      if (map[prev]) sel.value = prev;
+    }
+
+    document.getElementById("saveSeqBtn").addEventListener("click", () => {
+      const inp = document.getElementById("saveName");
+      const name = (inp.value || "").trim() || ("Runde " + (Object.keys(getSavedMap()).length + 1));
+      if (!sequence.length) return;
+      const map = getSavedMap();
+      map[name] = [...sequence];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+      refreshSavedSelect();
+      document.getElementById("savedSelect").value = name;
+      inp.value = "";
+    });
+
+    document.getElementById("loadSavedBtn").addEventListener("click", () => {
+      const name = document.getElementById("savedSelect").value;
+      const map = getSavedMap();
+      if (!name || !map[name]) return;
+      sequence = [...map[name]];
+      seqIndex = 0;
+      renderSequence();
+    });
+
+    document.getElementById("delSavedBtn").addEventListener("click", () => {
+      const name = document.getElementById("savedSelect").value;
+      const map = getSavedMap();
+      if (!name || !map[name]) return;
+      delete map[name];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+      refreshSavedSelect();
+    });
+
+    document.getElementById("loadPresetBtn").addEventListener("click", () => {
+      const key = document.getElementById("presetSelect").value;
+      sequence = [...(PRESETS[key] || PRESETS.opening)];
+      seqIndex = 0;
+      renderSequence();
+    });
+
+    document.getElementById("clearSeqBtn").addEventListener("click", () => {
+      stopAuto();
+      sequence = [];
+      seqIndex = 0;
+      renderSequence();
+    });
+
+    beatEl.addEventListener("input", () => { beatVal.textContent = beatEl.value + "%"; });
+    overtonesEl.addEventListener("input", () => { overtonesVal.textContent = overtonesEl.value + "%"; });
+    masterEl.addEventListener("input", () => {
+      const v = Number(masterEl.value) / 100;
+      masterVal.textContent = masterEl.value + "%";
+      if (ctx && masterGain) masterGain.gain.setTargetAtTime(v, ctx.currentTime, 0.08);
+    });
+
+    let progTimer = null;
+    const autoBtn = document.getElementById("autoBtn");
+    const stepSecEl = document.getElementById("stepSec");
+
+    function stopAuto() {
+      clearInterval(progTimer);
+      progTimer = null;
+      autoBtn.textContent = "Reihe Start";
+      autoBtn.classList.remove("active");
+      renderSequence(-1);
+    }
+
+    function runStep() {
+      if (!sequence.length) { stopAuto(); return; }
+      const idx = seqIndex % sequence.length;
+      renderSequence(idx);
+      strikeBowl(sequence[idx]);
+      seqIndex = (idx + 1) % sequence.length;
+    }
+
+    autoBtn.addEventListener("click", () => {
+      if (progTimer) { stopAuto(); return; }
+      if (!sequence.length) return;
+      ensureAudio();
+      seqIndex = 0;
+      autoBtn.textContent = "Reihe Stop";
+      autoBtn.classList.add("active");
+      runStep();
+      progTimer = setInterval(runStep, Number(stepSecEl.value) || 7000);
+    });
+
+    stepSecEl.addEventListener("change", () => {
+      if (!progTimer) return;
+      clearInterval(progTimer);
+      progTimer = setInterval(runStep, Number(stepSecEl.value) || 7000);
+    });
+
+    document.getElementById("fadeOutBtn").addEventListener("click", () => {
+      stopAuto();
+      if (!ctx || !masterGain) return;
+      const now = ctx.currentTime;
+      const target = Number(masterEl.value) / 100;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.5);
+      setTimeout(() => {
+        if (!ctx || !masterGain) return;
+        masterGain.gain.setValueAtTime(target, ctx.currentTime);
+        document.querySelectorAll(".bowl-card").forEach((c) => c.classList.remove("playing"));
+      }, 4650);
+    });
+
+    let sleepTimer = null;
+    let sleepSec = 0;
+    const timerReadout = document.getElementById("timerReadout");
+
+    function clearSleepTimer() {
+      clearInterval(sleepTimer);
+      sleepTimer = null;
+      sleepSec = 0;
+      timerReadout.textContent = "Timer: aus";
+      document.querySelectorAll("[data-min]").forEach((b) => b.classList.remove("active"));
+    }
+
+    document.querySelectorAll("[data-min]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearSleepTimer();
+        btn.classList.add("active");
+        sleepSec = Number(btn.dataset.min) * 60;
+        sleepTimer = setInterval(() => {
+          sleepSec -= 1;
+          if (sleepSec <= 0) {
+            clearSleepTimer();
+            document.getElementById("fadeOutBtn").click();
+            return;
+          }
+          const m = Math.floor(sleepSec / 60);
+          const s = sleepSec % 60;
+          timerReadout.textContent = `Timer: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }, 1000);
+      });
+    });
+
+    document.getElementById("timerOff").addEventListener("click", clearSleepTimer);
+
+    buildFiltersAndBowls();
+    renderSequence();
+    refreshSavedSelect();
+  </script>
+</body>
+</html>

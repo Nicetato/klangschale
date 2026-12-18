@@ -8,15 +8,15 @@
     :root {
       --bg-top: #1a1917;
       --bg-bottom: #111110;
-      --surface: rgba(255, 248, 235, 0.045);
-      --surface-hover: rgba(255, 248, 235, 0.075);
-      --surface-active: rgba(214, 179, 122, 0.14);
+      --surface: rgba(255, 248, 235, 0.05);
+      --surface-hover: rgba(255, 248, 235, 0.08);
+      --surface-active: rgba(214, 179, 122, 0.15);
       --text: #efe9de;
       --muted: #a69e90;
       --accent: #d6b37a;
-      --accent-soft: rgba(214, 179, 122, 0.28);
+      --accent-soft: rgba(214, 179, 122, 0.3);
       --sage: #8fb3a2;
-      --line: rgba(255, 248, 235, 0.08);
+      --line: rgba(255, 248, 235, 0.09);
       --radius-lg: 24px;
       --radius-md: 18px;
       --radius-sm: 12px;
@@ -37,11 +37,7 @@
 
     .app { max-width: 580px; margin: 0 auto; }
 
-    /* Meditativer Kopf mit atmendem Resonanz-Kreis */
-    .hero {
-      text-align: center;
-      padding: 8px 0 22px;
-    }
+    .hero { text-align: center; padding: 8px 0 22px; }
     .aura-wrap {
       position: relative;
       width: 112px;
@@ -58,11 +54,7 @@
       background: radial-gradient(circle, rgba(214, 179, 122, 0.12) 0%, rgba(214, 179, 122, 0.01) 70%);
       transition: transform 1.8s ease-in-out, opacity 1.8s ease-in-out, border-color 0.8s ease;
     }
-    .aura-ring.pulse {
-      transform: scale(1.18);
-      border-color: rgba(214, 179, 122, 0.55);
-      opacity: 0.95;
-    }
+    .aura-ring.pulse { transform: scale(1.18); border-color: rgba(214, 179, 122, 0.55); opacity: 0.95; }
     .aura-core {
       width: 44px;
       height: 44px;
@@ -80,11 +72,7 @@
       font-size: 1.75rem;
       letter-spacing: 0.02em;
     }
-    .subtitle {
-      margin-top: 4px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .subtitle { margin-top: 4px; font-size: 0.88rem; color: var(--muted); }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -97,12 +85,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 248, 235, 0.28);
-    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 248, 235, 0.28); }
     .status-pill.on { color: var(--sage); border-color: rgba(143, 179, 162, 0.32); }
     .status-pill.on .status-dot { background: var(--sage); box-shadow: 0 0 10px var(--sage); }
 
@@ -112,8 +95,6 @@
       border-radius: var(--radius-lg);
       padding: 18px;
       margin-bottom: 14px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     .card-head {
       display: flex;
@@ -131,17 +112,12 @@
     }
     .card-meta { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; justify-content: space-between; }
     .group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     button, select, input[type="text"] {
       appearance: none;
+      -webkit-appearance: none;
       font-family: inherit;
       color: var(--text);
       background: rgba(255, 248, 235, 0.06);
@@ -151,9 +127,7 @@
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
     }
-    button:active { transform: scale(0.98); }
     button:hover { background: var(--surface-hover); }
     input[type="text"] { cursor: text; min-width: 130px; }
     input[type="text"]::placeholder { color: rgba(166, 158, 144, 0.65); }
@@ -164,15 +138,10 @@
       border-color: transparent;
       font-weight: 600;
     }
-    button.active {
-      border-color: var(--accent);
-      background: var(--surface-active);
-      color: #f7ebd4;
-    }
+    button.active { border-color: var(--accent); background: var(--surface-active); color: #f7ebd4; }
     button.ghost-soft { padding: 7px 11px; font-size: 0.82rem; color: var(--muted); }
     button.subtle-del { padding: 7px 11px; font-size: 0.82rem; color: #d8a69a; }
 
-    /* Regler im ruhigen Stil */
     .controls { display: grid; gap: 12px; margin-top: 16px; }
     .control {
       display: grid;
@@ -182,12 +151,7 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
-    .control-val {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      font-size: 0.85rem;
-    }
+    .control-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-size: 0.85rem; }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -203,11 +167,9 @@
       height: 20px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(214, 179, 122, 0.18);
       cursor: pointer;
     }
 
-    /* Eigene Reihe */
     .seq-tray {
       display: flex;
       flex-wrap: wrap;
@@ -230,24 +192,10 @@
       background: rgba(255, 248, 235, 0.07);
       border: 1px solid var(--line);
       font-size: 0.84rem;
-      transition: all 0.35s ease;
     }
-    .seq-pill.current {
-      border-color: var(--sage);
-      background: rgba(143, 179, 162, 0.18);
-      color: #e6f3ec;
-    }
-    .mini-btn {
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      background: transparent;
-      border-color: transparent;
-      color: var(--muted);
-    }
-    .mini-btn:hover { background: rgba(255, 248, 235, 0.09); color: var(--text); }
+    .seq-pill.current { border-color: var(--sage); background: rgba(143, 179, 162, 0.18); color: #e6f3ec; }
+    .mini-btn { padding: 3px 7px; border-radius: 999px; font-size: 0.76rem; background: transparent; border-color: transparent; color: var(--muted); }
 
-    /* Filter & Schalen */
     .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .pill { padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
     .pill.active { color: var(--text); border-color: var(--accent-soft); background: var(--surface-active); }
@@ -256,9 +204,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      width: 100%;
     }
     .bowl {
-      background: rgba(255, 248, 235, 0.035);
+      background: rgba(255, 248, 235, 0.04);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 14px;
@@ -266,13 +215,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      transition: border-color 0.45s ease, background 0.45s ease, box-shadow 0.45s ease;
     }
-    .bowl.playing {
-      border-color: rgba(214, 179, 122, 0.55);
-      background: rgba(214, 179, 122, 0.09);
-      box-shadow: 0 0 28px rgba(214, 179, 122, 0.09);
-    }
+    .bowl.playing { border-color: rgba(214, 179, 122, 0.55); background: rgba(214, 179, 122, 0.1); }
     .bowl-trigger {
       background: transparent;
       border: none;
@@ -281,14 +225,9 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      width: 100%;
     }
-    .bowl-trigger:hover { background: transparent; }
-    .bowl-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--text);
-    }
+    .bowl-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 400; color: var(--text); }
     .bowl-sub { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
     .bowl-foot { display: flex; justify-content: flex-end; }
     .add-pill { padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
@@ -406,292 +345,420 @@
   </div>
 
   <script>
-    const BOWLS = [
-      { id: "c_root",   group: "Tief",  name: "Wurzel · C",     freq: 130.81, decay: 38 },
-      { id: "d_sac",    group: "Tief",  name: "Bronze · D",     freq: 146.83, decay: 36 },
-      { id: "e_sol",    group: "Tief",  name: "Tiefe Glocke · E",freq: 164.81, decay: 34 },
-      { id: "f_heart",  group: "Mitte", name: "Herz · F",       freq: 174.61, decay: 32 },
-      { id: "g_throat", group: "Mitte", name: "Raum · G",       freq: 196.00, decay: 31 },
-      { id: "a_third",  group: "Mitte", name: "Stirn · A",      freq: 220.00, decay: 30 },
-      { id: "b_crown",  group: "Hoch",  name: "Krone · H",      freq: 246.94, decay: 28 },
-      { id: "c5_sing",  group: "Hoch",  name: "Klang · C5",     freq: 261.63, decay: 27 },
-      { id: "d5_mist",  group: "Hoch",  name: "Nebel · D5",     freq: 293.66, decay: 25 },
-      { id: "g5_bell",  group: "Hoch",  name: "Schimmer · G5",  freq: 392.00, decay: 22 }
-    ];
-
-    const PRESETS = {
-      opening: ["c_root", "g_throat", "c5_sing"],
-      ground:  ["c_root", "d_sac", "e_sol", "f_heart"],
-      sleep:   ["c_root", "f_heart", "a_third", "g_throat"],
-      chakra:  ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown"]
-    };
-
-    const STORAGE_KEY = "bowls_zen_sequences_v1";
-
-    let sequence = [...PRESETS.opening];
-    let activeFilter = "ALL";
-    let seqIndex = 0;
-
-    let ctx = null;
-    let masterGain = null;
-    let reverbWet = null;
-
-    const statusEl = document.getElementById("status");
-    const statusTextEl = document.getElementById("statusText");
-    const auraRing = document.getElementById("auraRing");
-    const auraCore = document.getElementById("auraCore");
-    const sustainEl = document.getElementById("sustain");
-    const beatEl = document.getElementById("beat");
-    const overtonesEl = document.getElementById("overtones");
-    const masterEl = document.getElementById("master");
-    const sustainVal = document.getElementById("sustainVal");
-    const beatVal = document.getElementById("beatVal");
-    const overtonesVal = document.getElementById("overtonesVal");
-    const masterVal = document.getElementById("masterVal");
-    const seqListEl = document.getElementById("seqList");
-    const seqCountEl = document.getElementById("seqCount");
-
-    function createReverbImpulse(audioCtx, seconds = 7.2, decay = 2.1) {
-      const rate = audioCtx.sampleRate;
-      const len = Math.floor(rate * seconds);
-      const buf = audioCtx.createBuffer(2, len, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = buf.getChannelData(ch);
-        for (let i = 0; i < len; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
-        }
-      }
-      return buf;
-    }
-
-    function ensureAudio() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!ctx) {
-        ctx = new AudioCtx();
-        masterGain = ctx.createGain();
-        masterGain.gain.value = Number(masterEl.value) / 100;
-
-        const convolver = ctx.createConvolver();
-        convolver.buffer = createReverbImpulse(ctx, 7.2, 2.1);
-
-        reverbWet = ctx.createGain();
-        reverbWet.gain.value = 0.52;
-
-        const bus = ctx.createGain();
-        bus.gain.value = 0.85;
-
-        bus.connect(masterGain);
-        bus.connect(convolver);
-        convolver.connect(reverbWet);
-        reverbWet.connect(masterGain);
-        masterGain.connect(ctx.destination);
-        ctx._bowlBus = bus;
-      }
-      if (ctx.state === "suspended") {
-        const b = ctx.createBuffer(1, 1, ctx.sampleRate);
-        const s = ctx.createBufferSource();
-        s.buffer = b;
-        s.connect(ctx.destination);
-        s.start(0);
-        ctx.resume();
-      }
-      const running = ctx.state === "running";
-      statusTextEl.textContent = running ? "Klangraum aktiv" : "Bereit zum Lauschen";
-      statusEl.classList.toggle("on", running);
-    }
-
-    function pulseAura() {
-      auraRing.classList.add("pulse");
-      auraCore.classList.add("ringing");
-      setTimeout(() => {
-        auraRing.classList.remove("pulse");
-        auraCore.classList.remove("ringing");
-      }, 1700);
-    }
-
-    function strikeBowl(bowlId) {
-      ensureAudio();
-      const bowl = BOWLS.find((b) => b.id === bowlId);
-      if (!bowl) return;
-
-      pulseAura();
-      document.querySelectorAll(".bowl").forEach((card) => {
-        card.classList.toggle("playing", card.dataset.id === bowlId);
-      });
-
-      const now = ctx.currentTime;
-      const sustainMul = Number(sustainEl.value) / 100;
-      const beatAmt = Number(beatEl.value) / 100;
-      const overAmt = Number(overtonesEl.value) / 100;
-      const baseDecay = bowl.decay * sustainMul;
-
-      const partials = [
-        { ratio: 1.00,  amp: 0.22, decayMul: 1.00, detuneHz: 0 },
-        { ratio: 1.00,  amp: 0.17, decayMul: 0.94, detuneHz: 0.35 + beatAmt * 1.9 },
-        { ratio: 2.00,  amp: 0.07 * (0.25 + overAmt), decayMul: 0.42, detuneHz: -0.5 },
-        { ratio: 2.756, amp: 0.05 * overAmt, decayMul: 0.22, detuneHz: 0.7 },
-        { ratio: 4.07,  amp: 0.02 * overAmt, decayMul: 0.12, detuneHz: -1.1 }
+    (function () {
+      const BOWLS = [
+        { id: "c_root",   group: "Tief",  name: "Wurzel · C",      freq: 130.81, decay: 38 },
+        { id: "d_sac",    group: "Tief",  name: "Bronze · D",      freq: 146.83, decay: 36 },
+        { id: "e_sol",    group: "Tief",  name: "Tiefe Glocke · E", freq: 164.81, decay: 34 },
+        { id: "f_heart",  group: "Mitte", name: "Herz · F",        freq: 174.61, decay: 32 },
+        { id: "g_throat", group: "Mitte", name: "Raum · G",        freq: 196.00, decay: 31 },
+        { id: "a_third",  group: "Mitte", name: "Stirn · A",       freq: 220.00, decay: 30 },
+        { id: "b_crown",  group: "Hoch",  name: "Krone · H",       freq: 246.94, decay: 28 },
+        { id: "c5_sing",  group: "Hoch",  name: "Klang · C5",      freq: 261.63, decay: 27 },
+        { id: "d5_mist",  group: "Hoch",  name: "Nebel · D5",      freq: 293.66, decay: 25 },
+        { id: "g5_bell",  group: "Hoch",  name: "Schimmer · G5",   freq: 392.00, decay: 22 }
       ];
 
-      partials.forEach((p, idx) => {
-        if (p.amp < 0.002) return;
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(bowl.freq * p.ratio + p.detuneHz, now);
+      const PRESETS = {
+        opening: ["c_root", "g_throat", "c5_sing"],
+        ground:  ["c_root", "d_sac", "e_sol", "f_heart"],
+        sleep:   ["c_root", "f_heart", "a_third", "g_throat"],
+        chakra:  ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown"]
+      };
+      const STORAGE_KEY = "bowls_zen_sequences_v1";
 
-        const dur = Math.max(3.0, baseDecay * p.decayMul);
-        const env = ctx.createGain();
-        const attack = idx === 0 ? 0.12 : 0.03;
-        env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(p.amp, now + attack);
-        env.gain.exponentialRampToValueAtTime(p.amp * 0.35, now + dur * 0.35);
-        env.gain.exponentialRampToValueAtTime(0.0002, now + dur);
+      let sequence = PRESETS.opening.slice();
+      let activeFilter = "ALL";
+      let seqIndex = 0;
 
-        osc.connect(env);
-        env.connect(ctx._bowlBus);
+      let ctx = null;
+      let masterGain = null;
+      let bowlBus = null;
 
-        osc.start(now);
-        osc.stop(now + dur + 0.15);
-      });
-    }
+      const statusEl = document.getElementById("status");
+      const statusTextEl = document.getElementById("statusText");
+      const auraRing = document.getElementById("auraRing");
+      const auraCore = document.getElementById("auraCore");
+      const sustainEl = document.getElementById("sustain");
+      const beatEl = document.getElementById("beat");
+      const overtonesEl = document.getElementById("overtones");
+      const masterEl = document.getElementById("master");
+      const sustainVal = document.getElementById("sustainVal");
+      const beatVal = document.getElementById("beatVal");
+      const overtonesVal = document.getElementById("overtonesVal");
+      const masterVal = document.getElementById("masterVal");
+      const seqListEl = document.getElementById("seqList");
+      const seqCountEl = document.getElementById("seqCount");
 
-    function renderSequence(highlightIdx = -1) {
-      seqCountEl.textContent = sequence.length + (sequence.length === 1 ? " Schale" : " Schalen");
-      seqListEl.innerHTML = "";
-      if (!sequence.length) {
-        seqListEl.innerHTML = '<span class="seq-empty">Noch keine Schalen in dieser Folge.</span>';
-        return;
+      function createReverbImpulse(audioCtx, seconds, decay) {
+        const rate = audioCtx.sampleRate;
+        const len = Math.floor(rate * seconds);
+        const buf = audioCtx.createBuffer(2, len, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+          }
+        }
+        return buf;
       }
-      sequence.forEach((id, i) => {
-        const b = BOWLS.find((x) => x.id === id);
-        if (!b) return;
-        const pill = document.createElement("div");
-        pill.className = "seq-pill" + (i === highlightIdx ? " current" : "");
-        pill.innerHTML = `
-          <span>${b.name}</span>
-          <button type="button" class="mini-btn" data-move="-1" data-i="${i}" aria-label="Vor">‹</button>
-          <button type="button" class="mini-btn" data-move="1" data-i="${i}" aria-label="Zurück">›</button>
-          <button type="button" class="mini-btn" data-del="${i}" aria-label="Entfernen">×</button>
-        `;
-        seqListEl.appendChild(pill);
+
+      function ensureAudio() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!ctx) {
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = Number(masterEl.value) / 100;
+
+          const convolver = ctx.createConvolver();
+          convolver.buffer = createReverbImpulse(ctx, 7.2, 2.1);
+
+          const reverbWet = ctx.createGain();
+          reverbWet.gain.value = 0.52;
+
+          bowlBus = ctx.createGain();
+          bowlBus.gain.value = 0.85;
+
+          bowlBus.connect(masterGain);
+          bowlBus.connect(convolver);
+          convolver.connect(reverbWet);
+          reverbWet.connect(masterGain);
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") {
+          const b = ctx.createBuffer(1, 1, ctx.sampleRate);
+          const s = ctx.createBufferSource();
+          s.buffer = b;
+          s.connect(ctx.destination);
+          s.start(0);
+          ctx.resume();
+        }
+        const running = ctx.state === "running";
+        statusTextEl.textContent = running ? "Klangraum aktiv" : "Bereit zum Lauschen";
+        statusEl.classList.toggle("on", running);
+      }
+
+      function pulseAura() {
+        auraRing.classList.add("pulse");
+        auraCore.classList.add("ringing");
+        setTimeout(() => {
+          auraRing.classList.remove("pulse");
+          auraCore.classList.remove("ringing");
+        }, 1700);
+      }
+
+      function strikeBowl(bowlId) {
+        ensureAudio();
+        if (!ctx || !bowlBus) return;
+        const bowl = BOWLS.find((b) => b.id === bowlId);
+        if (!bowl) return;
+
+        pulseAura();
+        document.querySelectorAll(".bowl").forEach((card) => {
+          card.classList.toggle("playing", card.dataset.id === bowlId);
+        });
+
+        const now = ctx.currentTime;
+        const sustainMul = Number(sustainEl.value) / 100;
+        const beatAmt = Number(beatEl.value) / 100;
+        const overAmt = Number(overtonesEl.value) / 100;
+        const baseDecay = bowl.decay * sustainMul;
+
+        const partials = [
+          { ratio: 1.00,  amp: 0.22, decayMul: 1.00, detuneHz: 0 },
+          { ratio: 1.00,  amp: 0.17, decayMul: 0.94, detuneHz: 0.35 + beatAmt * 1.9 },
+          { ratio: 2.00,  amp: 0.07 * (0.25 + overAmt), decayMul: 0.42, detuneHz: -0.5 },
+          { ratio: 2.756, amp: 0.05 * overAmt, decayMul: 0.22, detuneHz: 0.7 },
+          { ratio: 4.07,  amp: 0.02 * overAmt, decayMul: 0.12, detuneHz: -1.1 }
+        ];
+
+        partials.forEach((p, idx) => {
+          if (p.amp < 0.002) return;
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(bowl.freq * p.ratio + p.detuneHz, now);
+
+          const dur = Math.max(3.0, baseDecay * p.decayMul);
+          const env = ctx.createGain();
+          const attack = idx === 0 ? 0.12 : 0.03;
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(p.amp, now + attack);
+          env.gain.exponentialRampToValueAtTime(Math.max(0.0003, p.amp * 0.35), now + dur * 0.35);
+          env.gain.exponentialRampToValueAtTime(0.0002, now + dur);
+
+          osc.connect(env);
+          env.connect(bowlBus);
+          osc.start(now);
+          osc.stop(now + dur + 0.15);
+        });
+      }
+
+      function renderSequence(highlightIdx) {
+        const activeIdx = typeof highlightIdx === "number" ? highlightIdx : -1;
+        seqCountEl.textContent = sequence.length + (sequence.length === 1 ? " Schale" : " Schalen");
+        seqListEl.innerHTML = "";
+        if (!sequence.length) {
+          seqListEl.innerHTML = '<span class="seq-empty">Noch keine Schalen in dieser Folge.</span>';
+          return;
+        }
+        sequence.forEach((id, i) => {
+          const b = BOWLS.find((x) => x.id === id);
+          if (!b) return;
+          const pill = document.createElement("div");
+          pill.className = "seq-pill" + (i === activeIdx ? " current" : "");
+          pill.innerHTML = `
+            <span>${b.name}</span>
+            <button type="button" class="mini-btn" data-move="-1" data-i="${i}">‹</button>
+            <button type="button" class="mini-btn" data-move="1" data-i="${i}">›</button>
+            <button type="button" class="mini-btn" data-del="${i}">×</button>
+          `;
+          seqListEl.appendChild(pill);
+        });
+
+        seqListEl.querySelectorAll("[data-move]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.dataset.i);
+            const j = i + Number(btn.dataset.move);
+            if (j < 0 || j >= sequence.length) return;
+            const tmp = sequence[i];
+            sequence[i] = sequence[j];
+            sequence[j] = tmp;
+            renderSequence();
+          });
+        });
+        seqListEl.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sequence.splice(Number(btn.dataset.del), 1);
+            renderSequence();
+          });
+        });
+      }
+
+      function updateBowlLabels() {
+        const mul = Number(sustainEl.value) / 100;
+        sustainVal.textContent = mul.toFixed(1) + "×";
+        document.querySelectorAll(".bowl").forEach((card) => {
+          const b = BOWLS.find((x) => x.id === card.dataset.id);
+          if (!b) return;
+          const sub = card.querySelector(".bowl-sub");
+          if (sub) sub.textContent = `${Math.round(b.freq)} Hz · ~${Math.round(b.decay * mul)}s`;
+        });
+      }
+
+      function buildFiltersAndBowls() {
+        const groups = ["ALL", "Tief", "Mitte", "Hoch"];
+        const filtersEl = document.getElementById("filters");
+        filtersEl.innerHTML = "";
+        groups.forEach((g) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill" + (g === activeFilter ? " active" : "");
+          b.textContent = g === "ALL" ? "Alle" : g;
+          b.addEventListener("click", () => {
+            activeFilter = g;
+            buildFiltersAndBowls();
+          });
+          filtersEl.appendChild(b);
+        });
+
+        const list = activeFilter === "ALL" ? BOWLS : BOWLS.filter((x) => x.group === activeFilter);
+        document.getElementById("shownCount").textContent = String(list.length);
+
+        const mul = Number(sustainEl.value) / 100;
+        const grid = document.getElementById("bowls");
+        grid.innerHTML = "";
+        list.forEach((b) => {
+          const card = document.createElement("div");
+          card.className = "bowl";
+          card.dataset.id = b.id;
+
+          const trig = document.createElement("button");
+          trig.type = "button";
+          trig.className = "bowl-trigger";
+          trig.innerHTML = `<span class="bowl-title">${b.name}</span><span class="bowl-sub">${Math.round(b.freq)} Hz · ~${Math.round(b.decay * mul)}s</span>`;
+          trig.addEventListener("click", () => strikeBowl(b.id));
+
+          const foot = document.createElement("div");
+          foot.className = "bowl-foot";
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "add-pill";
+          addBtn.textContent = "+ Folge";
+          addBtn.addEventListener("click", () => {
+            sequence.push(b.id);
+            renderSequence();
+          });
+          foot.appendChild(addBtn);
+
+          card.appendChild(trig);
+          card.appendChild(foot);
+          grid.appendChild(card);
+        });
+      }
+
+      function getSavedMap() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+        catch (_) { return {}; }
+      }
+
+      function refreshSavedSelect() {
+        const sel = document.getElementById("savedSelect");
+        const map = getSavedMap();
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">Gespeicherte Folgen…</option>';
+        Object.keys(map).sort().forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = `${name} (${map[name].length})`;
+          sel.appendChild(opt);
+        });
+        if (map[prev]) sel.value = prev;
+      }
+
+      document.getElementById("saveSeqBtn").addEventListener("click", () => {
+        const inp = document.getElementById("saveName");
+        const name = (inp.value || "").trim() || ("Folge " + (Object.keys(getSavedMap()).length + 1));
+        if (!sequence.length) return;
+        const map = getSavedMap();
+        map[name] = sequence.slice();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+        refreshSavedSelect();
+        document.getElementById("savedSelect").value = name;
+        inp.value = "";
       });
 
-      seqListEl.querySelectorAll("[data-move]").forEach((btn) => {
+      document.getElementById("loadSavedBtn").addEventListener("click", () => {
+        const name = document.getElementById("savedSelect").value;
+        const map = getSavedMap();
+        if (!name || !map[name]) return;
+        sequence = map[name].slice();
+        seqIndex = 0;
+        renderSequence();
+      });
+
+      document.getElementById("delSavedBtn").addEventListener("click", () => {
+        const name = document.getElementById("savedSelect").value;
+        const map = getSavedMap();
+        if (!name || !map[name]) return;
+        delete map[name];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+        refreshSavedSelect();
+      });
+
+      document.getElementById("loadPresetBtn").addEventListener("click", () => {
+        const key = document.getElementById("presetSelect").value;
+        sequence = (PRESETS[key] || PRESETS.opening).slice();
+        seqIndex = 0;
+        renderSequence();
+      });
+
+      document.getElementById("clearSeqBtn").addEventListener("click", () => {
+        stopAuto();
+        sequence = [];
+        seqIndex = 0;
+        renderSequence();
+      });
+
+      sustainEl.addEventListener("input", updateBowlLabels);
+      beatEl.addEventListener("input", () => { beatVal.textContent = beatEl.value + "%"; });
+      overtonesEl.addEventListener("input", () => { overtonesVal.textContent = overtonesEl.value + "%"; });
+      masterEl.addEventListener("input", () => {
+        const v = Number(masterEl.value) / 100;
+        masterVal.textContent = masterEl.value + "%";
+        if (ctx && masterGain) masterGain.gain.setTargetAtTime(v, ctx.currentTime, 0.08);
+      });
+
+      let progTimer = null;
+      const autoBtn = document.getElementById("autoBtn");
+      const stepSecEl = document.getElementById("stepSec");
+
+      function stopAuto() {
+        clearInterval(progTimer);
+        progTimer = null;
+        autoBtn.textContent = "Reihe beginnen";
+        autoBtn.classList.remove("active");
+        renderSequence(-1);
+      }
+
+      function runStep() {
+        if (!sequence.length) { stopAuto(); return; }
+        const idx = seqIndex % sequence.length;
+        renderSequence(idx);
+        strikeBowl(sequence[idx]);
+        seqIndex = (idx + 1) % sequence.length;
+      }
+
+      autoBtn.addEventListener("click", () => {
+        if (progTimer) { stopAuto(); return; }
+        if (!sequence.length) return;
+        ensureAudio();
+        seqIndex = 0;
+        autoBtn.textContent = "Reihe anhalten";
+        autoBtn.classList.add("active");
+        runStep();
+        progTimer = setInterval(runStep, Number(stepSecEl.value) || 15000);
+      });
+
+      stepSecEl.addEventListener("change", () => {
+        if (!progTimer) return;
+        clearInterval(progTimer);
+        progTimer = setInterval(runStep, Number(stepSecEl.value) || 15000);
+      });
+
+      document.getElementById("fadeOutBtn").addEventListener("click", () => {
+        stopAuto();
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        const target = Number(masterEl.value) / 100;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 8.0);
+        setTimeout(() => {
+          if (!ctx || !masterGain) return;
+          masterGain.gain.setValueAtTime(target, ctx.currentTime);
+          document.querySelectorAll(".bowl").forEach((c) => c.classList.remove("playing"));
+        }, 8200);
+      });
+
+      let sleepTimer = null;
+      let sleepSec = 0;
+      const timerReadout = document.getElementById("timerReadout");
+
+      function clearSleepTimer() {
+        clearInterval(sleepTimer);
+        sleepTimer = null;
+        sleepSec = 0;
+        timerReadout.textContent = "Timer aus";
+        document.querySelectorAll("[data-min]").forEach((b) => b.classList.remove("active"));
+      }
+
+      document.querySelectorAll("[data-min]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.i);
-          const j = i + Number(btn.dataset.move);
-          if (j < 0 || j >= sequence.length) return;
-          [sequence[i], sequence[j]] = [sequence[j], sequence[i]];
-          renderSequence();
+          clearSleepTimer();
+          btn.classList.add("active");
+          sleepSec = Number(btn.dataset.min) * 60;
+          sleepTimer = setInterval(() => {
+            sleepSec -= 1;
+            if (sleepSec <= 0) {
+              clearSleepTimer();
+              document.getElementById("fadeOutBtn").click();
+              return;
+            }
+            const m = Math.floor(sleepSec / 60);
+            const s = sleepSec % 60;
+            timerReadout.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} verbleibend`;
+          }, 1000);
         });
       });
-      seqListEl.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          sequence.splice(Number(btn.dataset.del), 1);
-          renderSequence();
-        });
-      });
-    }
 
-    function updateBowlLabels() {
-      const mul = Number(sustainEl.value) / 100;
-      sustainVal.textContent = mul.toFixed(1) + "×";
-      document.querySelectorAll(".bowl").forEach((card) => {
-        const b = BOWLS.find((x) => x.id === card.dataset.id);
-        if (!b) return;
-        const sub = card.querySelector(".bowl-sub");
-        if (sub) sub.textContent = `${b.freq.toFixed(0)} Hz · ~${Math.round(b.decay * mul)}s`;
-      });
-    }
+      document.getElementById("timerOff").addEventListener("click", clearSleepTimer);
 
-    function buildFiltersAndBowls() {
-      const groups = ["ALL", "Tief", "Mitte", "Hoch"];
-      const filtersEl = document.getElementById("filters");
-      filtersEl.innerHTML = "";
-      groups.forEach((g) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill" + (g === activeFilter ? " active" : "");
-        b.textContent = g === "ALL" ? "Alle" : g;
-        b.addEventListener("click", () => {
-          activeFilter = g;
-          buildFiltersAndBowls();
-        });
-        filtersEl.appendChild(b);
-      });
-
-      const list = activeFilter === "ALL" ? BOWLS : BOWLS.filter((x) => x.group === activeFilter);
-      document.getElementById("shownCount").textContent = String(list.length);
-
-      const mul = Number(sustainEl.value) / 100;
-      const grid = document.getElementById("bowls");
-      grid.innerHTML = "";
-      list.forEach((b) => {
-        const card = document.createElement("div");
-        card.className = "bowl";
-        card.dataset.id = b.id;
-        card.innerHTML = `
-          <button type="button" class="bowl-trigger">
-            <span class="bowl-title">${b.name}</span>
-            <span class="bowl-sub">${b.freq.toFixed(0)} Hz · ~${Math.round(b.decay * mul)}s</span>
-          </button>
-          <div class="bowl-foot">
-            <button type="button" class="add-pill">+ Folge</button>
-          </div>
-        `;
-        card.querySelector(".bowl-trigger").addEventListener("click", () => strikeBowl(b.id));
-        card.querySelector(".add-pill").addEventListener("click", () => {
-          sequence.push(b.id);
-          renderSequence();
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    function getSavedMap() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-      catch { return {}; }
-    }
-
-    function refreshSavedSelect() {
-      const sel = document.getElementById("savedSelect");
-      const map = getSavedMap();
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">Gespeicherte Folgen…</option>';
-      Object.keys(map).sort().forEach((name) => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = `${name} (${map[name].length})`;
-        sel.appendChild(opt);
-      });
-      if (map[prev]) sel.value = prev;
-    }
-
-    document.getElementById("saveSeqBtn").addEventListener("click", () => {
-      const inp = document.getElementById("saveName");
-      const name = (inp.value || "").trim() || ("Folge " + (Object.keys(getSavedMap()).length + 1));
-      if (!sequence.length) return;
-      const map = getSavedMap();
-      map[name] = [...sequence];
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
-      refreshSavedSelect();
-      document.getElementById("savedSelect").value = name;
-      inp.value = "";
-    });
-
-    document.getElementById("loadSavedBtn").addEventListener("click", () => {
-      const name = document.getElementById("savedSelect").value;
-      const map = getSavedMap();
-      if (!name || !map[name]) return;
-      sequence = [...map[name]];
-      seqIndex = 0;
+      buildFiltersAndBowls();
       renderSequence();
-    });
-
-    document.getElementById("delSavedBtn").addEventListener("click", () => {
-      const name = document.getElementById("savedSelect").value;
-      const map = getSavedMap();
-      if (!name || !map[name]) return;
-      delete map[name];
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
       refreshSavedSelect();
+      updateBowlLabels();
+    })();
+  </script>
+</body>
+</html>

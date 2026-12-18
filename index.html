@@ -3,296 +3,420 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Klangschalen Studio – Langzeit-Ausklang</title>
+  <title>Klangschalen · Stille &amp; Ausklang</title>
   <style>
     :root {
-      --bg: #0d0e12;
-      --card: #161820;
-      --card-2: #202430;
-      --text: #f1efe9;
-      --muted: #a39f93;
-      --accent: #e0b45a;
-      --ok: #68c9a5;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg-top: #1a1917;
+      --bg-bottom: #111110;
+      --surface: rgba(255, 248, 235, 0.045);
+      --surface-hover: rgba(255, 248, 235, 0.075);
+      --surface-active: rgba(214, 179, 122, 0.14);
+      --text: #efe9de;
+      --muted: #a69e90;
+      --accent: #d6b37a;
+      --accent-soft: rgba(214, 179, 122, 0.28);
+      --sage: #8fb3a2;
+      --line: rgba(255, 248, 235, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 50% -12%, #2a2216 0%, var(--bg) 58%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
-      padding: 16px 14px 48px;
+      background:
+        radial-gradient(ellipse 85% 48% at 50% -6%, rgba(214, 179, 122, 0.14), transparent 70%),
+        radial-gradient(ellipse 65% 42% at 15% 28%, rgba(143, 179, 162, 0.07), transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding: 24px 16px 64px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    .app { max-width: 600px; margin: 0 auto; }
-    header {
+
+    .app { max-width: 580px; margin: 0 auto; }
+
+    /* Meditativer Kopf mit atmendem Resonanz-Kreis */
+    .hero {
+      text-align: center;
+      padding: 8px 0 22px;
+    }
+    .aura-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+    }
+    .aura-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 179, 122, 0.25);
+      background: radial-gradient(circle, rgba(214, 179, 122, 0.12) 0%, rgba(214, 179, 122, 0.01) 70%);
+      transition: transform 1.8s ease-in-out, opacity 1.8s ease-in-out, border-color 0.8s ease;
+    }
+    .aura-ring.pulse {
+      transform: scale(1.18);
+      border-color: rgba(214, 179, 122, 0.55);
+      opacity: 0.95;
+    }
+    .aura-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f3dfba, #b88d4b 78%);
+      box-shadow: 0 0 36px rgba(214, 179, 122, 0.26);
+      transition: transform 1.2s ease;
+    }
+    .aura-core.ringing { transform: scale(1.12); }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 248, 235, 0.28);
+    }
+    .status-pill.on { color: var(--sage); border-color: rgba(143, 179, 162, 0.32); }
+    .status-pill.on .status-dot { background: var(--sage); box-shadow: 0 0 10px var(--sage); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 12px;
       margin-bottom: 12px;
     }
-    h1 { margin: 0; font-size: 1.22rem; font-weight: 700; }
-    .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .status {
-      font-size: 0.74rem;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      white-space: nowrap;
     }
-    .status.on { color: var(--ok); border-color: rgba(104, 201, 165, 0.4); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
       align-items: center;
       justify-content: space-between;
     }
-    .row-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
     button, select, input[type="text"] {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--card-2);
+      font-family: inherit;
       color: var(--text);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
+      background: rgba(255, 248, 235, 0.06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:hover { background: var(--surface-hover); }
+    input[type="text"] { cursor: text; min-width: 130px; }
+    input[type="text"]::placeholder { color: rgba(166, 158, 144, 0.65); }
+
+    button.primary {
+      background: linear-gradient(135deg, #e2c28b, #c59b59);
+      color: #19150e;
+      border-color: transparent;
       font-weight: 600;
+    }
+    button.active {
+      border-color: var(--accent);
+      background: var(--surface-active);
+      color: #f7ebd4;
+    }
+    button.ghost-soft { padding: 7px 11px; font-size: 0.82rem; color: var(--muted); }
+    button.subtle-del { padding: 7px 11px; font-size: 0.82rem; color: #d8a69a; }
+
+    /* Regler im ruhigen Stil */
+    .controls { display: grid; gap: 12px; margin-top: 16px; }
+    .control {
+      display: grid;
+      grid-template-columns: 106px 1fr 48px;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .control-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 248, 235, 0.14);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(214, 179, 122, 0.18);
       cursor: pointer;
     }
-    input[type="text"] { cursor: text; min-width: 135px; }
-    button.primary {
-      background: var(--accent);
-      color: #161106;
-      border-color: transparent;
-    }
-    button.active { outline: 2px solid var(--accent); }
-    button.small { padding: 6px 9px; font-size: 0.8rem; border-radius: 9px; }
-    button.danger { color: #ff9b9b; }
 
-    .section-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .seq-list {
+    /* Eigene Reihe */
+    .seq-tray {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      min-height: 44px;
-      padding: 8px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px dashed var(--border);
-      margin-bottom: 10px;
+      gap: 8px;
+      min-height: 52px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 248, 235, 0.05);
+      margin-bottom: 12px;
+      align-items: center;
     }
-    .seq-chip {
+    .seq-empty { font-size: 0.84rem; color: var(--muted); padding: 0 4px; }
+    .seq-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      gap: 4px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 235, 0.07);
+      border: 1px solid var(--line);
       font-size: 0.84rem;
-      font-weight: 700;
+      transition: all 0.35s ease;
     }
-    .seq-chip.current {
-      border-color: var(--ok);
-      background: rgba(104, 201, 165, 0.14);
+    .seq-pill.current {
+      border-color: var(--sage);
+      background: rgba(143, 179, 162, 0.18);
+      color: #e6f3ec;
     }
-    .chip-btn {
-      padding: 2px 6px;
-      font-size: 0.75rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
+    .mini-btn {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
     }
+    .mini-btn:hover { background: rgba(255, 248, 235, 0.09); color: var(--text); }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-    .filter-btn { padding: 6px 10px; font-size: 0.8rem; border-radius: 999px; }
-    .grid {
+    /* Filter & Schalen */
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .pill { padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
+    .pill.active { color: var(--text); border-color: var(--accent-soft); background: var(--surface-active); }
+
+    .bowls {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
+      gap: 10px;
     }
-    .bowl-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px;
+    .bowl {
+      background: rgba(255, 248, 235, 0.035);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.45s ease, background 0.45s ease, box-shadow 0.45s ease;
     }
-    .bowl-card.playing {
-      border-color: var(--accent);
-      background: #241f15;
+    .bowl.playing {
+      border-color: rgba(214, 179, 122, 0.55);
+      background: rgba(214, 179, 122, 0.09);
+      box-shadow: 0 0 28px rgba(214, 179, 122, 0.09);
     }
-    .bowl-play {
-      text-align: left;
+    .bowl-trigger {
       background: transparent;
       border: none;
       padding: 0;
+      text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
-    .bowl-name { font-size: 1rem; font-weight: 700; }
-    .bowl-meta { font-size: 0.73rem; color: var(--muted); }
-    .bowl-actions { display: flex; gap: 6px; justify-content: flex-end; }
-
-    .slider-row {
-      display: grid;
-      grid-template-columns: 108px 1fr 52px;
-      gap: 10px;
-      align-items: center;
-      margin-top: 9px;
+    .bowl-trigger:hover { background: transparent; }
+    .bowl-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text);
     }
-    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
-    .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.84rem; color: var(--muted); }
-    .timer { font-variant-numeric: tabular-nums; font-size: 0.88rem; color: var(--muted); }
-    .hint { font-size: 0.77rem; color: var(--muted); }
+    .bowl-sub { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bowl-foot { display: flex; justify-content: flex-end; }
+    .add-pill { padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <div>
-        <h1>Klangschalen Studio</h1>
-        <div class="sub">Langzeit-Ausklang (22–42s) · Eigene Reihen · Sleep-Fade</div>
+    <header class="hero">
+      <div class="aura-wrap" aria-hidden="true">
+        <div id="auraRing" class="aura-ring"></div>
+        <div id="auraCore" class="aura-core"></div>
       </div>
-      <div id="status" class="status">Audio: aus</div>
+      <h1>Klangschalen</h1>
+      <div class="subtitle">Langzeit-Ausklang · Sanfte Schwebung · Ruhe-Timer</div>
+      <div id="status" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">Bereit zum Lauschen</span>
+      </div>
     </header>
 
-    <div class="panel">
+    <section class="card">
       <div class="row">
-        <div class="row-left">
-          <button id="autoBtn" class="primary" type="button">Reihe Start</button>
-          <button id="fadeOutBtn" type="button">Fade-Out (8s)</button>
+        <div class="group">
+          <button id="autoBtn" class="primary" type="button">Reihe beginnen</button>
+          <button id="fadeOutBtn" type="button">Sanft ausblenden (8s)</button>
         </div>
         <select id="stepSec" aria-label="Abstand zwischen Schlägen">
-          <option value="10000">10s / Schale</option>
-          <option value="15000" selected>15s / Schale</option>
-          <option value="22000">22s / Schale</option>
-          <option value="30000">30s / Schale</option>
+          <option value="10000">Alle 10 s</option>
+          <option value="15000" selected>Alle 15 s</option>
+          <option value="22000">Alle 22 s</option>
+          <option value="30000">Alle 30 s</option>
         </select>
       </div>
-      <div class="slider-row">
-        <span class="sub">Ausklang-Faktor</span>
-        <input id="sustain" type="range" min="60" max="180" value="120" />
-        <span id="sustainVal" class="val">1.2×</span>
-      </div>
-      <div class="slider-row">
-        <span class="sub">Schwebung</span>
-        <input id="beat" type="range" min="0" max="100" value="40" />
-        <span id="beatVal" class="val">40%</span>
-      </div>
-      <div class="slider-row">
-        <span class="sub">Obertöne</span>
-        <input id="overtones" type="range" min="0" max="100" value="45" />
-        <span id="overtonesVal" class="val">45%</span>
-      </div>
-      <div class="slider-row">
-        <span class="sub">Master</span>
-        <input id="master" type="range" min="0" max="100" value="80" />
-        <span id="masterVal" class="val">80%</span>
-      </div>
-    </div>
 
-    <div class="panel">
-      <div class="section-title">
-        <span>Eigene Schalen-Reihe</span>
-        <span id="seqCount" class="hint">0 Schalen</span>
+      <div class="controls">
+        <div class="control">
+          <span>Ausklang</span>
+          <input id="sustain" type="range" min="60" max="180" value="120" />
+          <span id="sustainVal" class="control-val">1.2×</span>
+        </div>
+        <div class="control">
+          <span>Schwebung</span>
+          <input id="beat" type="range" min="0" max="100" value="40" />
+          <span id="beatVal" class="control-val">40%</span>
+        </div>
+        <div class="control">
+          <span>Obertöne</span>
+          <input id="overtones" type="range" min="0" max="100" value="45" />
+          <span id="overtonesVal" class="control-val">45%</span>
+        </div>
+        <div class="control">
+          <span>Lautstärke</span>
+          <input id="master" type="range" min="0" max="100" value="80" />
+          <span id="masterVal" class="control-val">80%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">Eigene Folge</span>
+        <span id="seqCount" class="card-meta">0 Schalen</span>
       </div>
 
-      <div id="seqList" class="seq-list"></div>
+      <div id="seqList" class="seq-tray"></div>
 
-      <div class="row" style="margin-bottom:8px;">
-        <div class="row-left">
+      <div class="row" style="margin-bottom:10px;">
+        <div class="group">
           <select id="presetSelect" aria-label="Vorlagen">
-            <option value="opening">Vorlage: Öffnung</option>
-            <option value="ground">Vorlage: Erdung (tief)</option>
-            <option value="sleep">Vorlage: Schlaf-Drift</option>
-            <option value="chakra">Vorlage: 7-Schalen-Runde</option>
+            <option value="opening">Ankommen</option>
+            <option value="ground">Erdung</option>
+            <option value="sleep">Schlaf-Drift</option>
+            <option value="chakra">Volle Runde</option>
           </select>
-          <button id="loadPresetBtn" class="small" type="button">Laden</button>
-          <button id="clearSeqBtn" class="small danger" type="button">Leeren</button>
+          <button id="loadPresetBtn" class="ghost-soft" type="button">Übernehmen</button>
+          <button id="clearSeqBtn" class="subtle-del" type="button">Leeren</button>
         </div>
-        <div class="row-left">
-          <input id="saveName" type="text" placeholder="Name (z.B. Abend)" />
-          <button id="saveSeqBtn" class="small" type="button">Speichern</button>
+        <div class="group">
+          <input id="saveName" type="text" placeholder="Name der Folge…" />
+          <button id="saveSeqBtn" class="ghost-soft" type="button">Sichern</button>
         </div>
       </div>
 
       <div class="row">
-        <div class="row-left">
-          <select id="savedSelect" aria-label="Gespeicherte Reihen">
-            <option value="">Gespeicherte Reihen…</option>
+        <div class="group">
+          <select id="savedSelect" aria-label="Gespeicherte Folgen">
+            <option value="">Gespeicherte Folgen…</option>
           </select>
-          <button id="loadSavedBtn" class="small" type="button">Öffnen</button>
-          <button id="delSavedBtn" class="small danger" type="button">Löschen</button>
+          <button id="loadSavedBtn" class="ghost-soft" type="button">Laden</button>
+          <button id="delSavedBtn" class="subtle-del" type="button">Entfernen</button>
         </div>
-        <span class="hint">Tippe auf „+ Reihe“</span>
       </div>
-    </div>
+    </section>
 
-    <div class="panel" style="padding-bottom:6px;">
-      <div class="section-title">
-        <span>Schalen (Tippen = anschlagen)</span>
-        <span id="shownCount" class="hint">10</span>
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">Schalen</span>
+        <span id="shownCount" class="card-meta">10</span>
       </div>
-      <div id="filters" class="filters"></div>
-      <div id="bowls" class="grid"></div>
-    </div>
+      <div id="filters" class="pills"></div>
+      <div id="bowls" class="bowls"></div>
+    </section>
 
-    <div class="panel">
+    <section class="card">
       <div class="row">
-        <div class="row-left">
-          <button type="button" data-min="10">10m</button>
-          <button type="button" data-min="20">20m</button>
-          <button type="button" data-min="45">45m</button>
-          <button type="button" id="timerOff">Aus</button>
+        <div class="group">
+          <button type="button" data-min="10">10 min</button>
+          <button type="button" data-min="20">20 min</button>
+          <button type="button" data-min="45">45 min</button>
+          <button id="timerOff" class="ghost-soft" type="button">Aus</button>
         </div>
-        <div id="timerReadout" class="timer">Timer: aus</div>
+        <span id="timerReadout" class="card-meta">Timer aus</span>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
     const BOWLS = [
-      { id: "c_root",   group: "Tief",  name: "C · Wurzel-Schale",  freq: 130.81, decay: 38 },
-      { id: "d_sac",    group: "Tief",  name: "D · Bronze-Kessel",  freq: 146.83, decay: 36 },
-      { id: "e_sol",    group: "Tief",  name: "E · Tiefe Glocke",   freq: 164.81, decay: 34 },
-      { id: "f_heart",  group: "Mitte", name: "F · Herz-Schale",    freq: 174.61, decay: 32 },
-      { id: "g_throat", group: "Mitte", name: "G · Raum-Schale",    freq: 196.00, decay: 31 },
-      { id: "a_third",  group: "Mitte", name: "A · Stirn-Schale",   freq: 220.00, decay: 30 },
-      { id: "b_crown",  group: "Hoch",  name: "H · Krone-Schale",   freq: 246.94, decay: 28 },
-      { id: "c5_sing",  group: "Hoch",  name: "C5 · Sing-Schale",   freq: 261.63, decay: 27 },
-      { id: "d5_mist",  group: "Hoch",  name: "D5 · Nebel-Metall",  freq: 293.66, decay: 25 },
-      { id: "g5_bell",  group: "Hoch",  name: "G5 · Feine Zunge",   freq: 392.00, decay: 22 }
+      { id: "c_root",   group: "Tief",  name: "Wurzel · C",     freq: 130.81, decay: 38 },
+      { id: "d_sac",    group: "Tief",  name: "Bronze · D",     freq: 146.83, decay: 36 },
+      { id: "e_sol",    group: "Tief",  name: "Tiefe Glocke · E",freq: 164.81, decay: 34 },
+      { id: "f_heart",  group: "Mitte", name: "Herz · F",       freq: 174.61, decay: 32 },
+      { id: "g_throat", group: "Mitte", name: "Raum · G",       freq: 196.00, decay: 31 },
+      { id: "a_third",  group: "Mitte", name: "Stirn · A",      freq: 220.00, decay: 30 },
+      { id: "b_crown",  group: "Hoch",  name: "Krone · H",      freq: 246.94, decay: 28 },
+      { id: "c5_sing",  group: "Hoch",  name: "Klang · C5",     freq: 261.63, decay: 27 },
+      { id: "d5_mist",  group: "Hoch",  name: "Nebel · D5",     freq: 293.66, decay: 25 },
+      { id: "g5_bell",  group: "Hoch",  name: "Schimmer · G5",  freq: 392.00, decay: 22 }
     ];
 
     const PRESETS = {
@@ -302,7 +426,7 @@
       chakra:  ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown"]
     };
 
-    const STORAGE_KEY = "bowls_sleep_sequences_v2";
+    const STORAGE_KEY = "bowls_zen_sequences_v1";
 
     let sequence = [...PRESETS.opening];
     let activeFilter = "ALL";
@@ -313,6 +437,9 @@
     let reverbWet = null;
 
     const statusEl = document.getElementById("status");
+    const statusTextEl = document.getElementById("statusText");
+    const auraRing = document.getElementById("auraRing");
+    const auraCore = document.getElementById("auraCore");
     const sustainEl = document.getElementById("sustain");
     const beatEl = document.getElementById("beat");
     const overtonesEl = document.getElementById("overtones");
@@ -358,7 +485,6 @@
         convolver.connect(reverbWet);
         reverbWet.connect(masterGain);
         masterGain.connect(ctx.destination);
-
         ctx._bowlBus = bus;
       }
       if (ctx.state === "suspended") {
@@ -369,8 +495,18 @@
         s.start(0);
         ctx.resume();
       }
-      statusEl.textContent = "Audio: " + ctx.state;
-      statusEl.classList.toggle("on", ctx.state === "running");
+      const running = ctx.state === "running";
+      statusTextEl.textContent = running ? "Klangraum aktiv" : "Bereit zum Lauschen";
+      statusEl.classList.toggle("on", running);
+    }
+
+    function pulseAura() {
+      auraRing.classList.add("pulse");
+      auraCore.classList.add("ringing");
+      setTimeout(() => {
+        auraRing.classList.remove("pulse");
+        auraCore.classList.remove("ringing");
+      }, 1700);
     }
 
     function strikeBowl(bowlId) {
@@ -378,7 +514,8 @@
       const bowl = BOWLS.find((b) => b.id === bowlId);
       if (!bowl) return;
 
-      document.querySelectorAll(".bowl-card").forEach((card) => {
+      pulseAura();
+      document.querySelectorAll(".bowl").forEach((card) => {
         card.classList.toggle("playing", card.dataset.id === bowlId);
       });
 
@@ -388,7 +525,6 @@
       const overAmt = Number(overtonesEl.value) / 100;
       const baseDecay = bowl.decay * sustainMul;
 
-      // Grundton + Schwebungs-Zwilling halten extrem lange; Obertöne klingen schneller ab
       const partials = [
         { ratio: 1.00,  amp: 0.22, decayMul: 1.00, detuneHz: 0 },
         { ratio: 1.00,  amp: 0.17, decayMul: 0.94, detuneHz: 0.35 + beatAmt * 1.9 },
@@ -401,15 +537,13 @@
         if (p.amp < 0.002) return;
         const osc = ctx.createOscillator();
         osc.type = "sine";
-        const freq = bowl.freq * p.ratio + p.detuneHz;
-        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.setValueAtTime(bowl.freq * p.ratio + p.detuneHz, now);
 
         const dur = Math.max(3.0, baseDecay * p.decayMul);
         const env = ctx.createGain();
         const attack = idx === 0 ? 0.12 : 0.03;
         env.gain.setValueAtTime(0.0001, now);
         env.gain.linearRampToValueAtTime(p.amp, now + attack);
-        // Zweistufige Ausklang-Kurve für natürlichen Schweif ohne plötzliches Abschneiden
         env.gain.exponentialRampToValueAtTime(p.amp * 0.35, now + dur * 0.35);
         env.gain.exponentialRampToValueAtTime(0.0002, now + dur);
 
@@ -425,21 +559,21 @@
       seqCountEl.textContent = sequence.length + (sequence.length === 1 ? " Schale" : " Schalen");
       seqListEl.innerHTML = "";
       if (!sequence.length) {
-        seqListEl.innerHTML = '<span class="hint">Noch leer – füge unten Schalen hinzu oder lade eine Vorlage.</span>';
+        seqListEl.innerHTML = '<span class="seq-empty">Noch keine Schalen in dieser Folge.</span>';
         return;
       }
       sequence.forEach((id, i) => {
         const b = BOWLS.find((x) => x.id === id);
         if (!b) return;
-        const chip = document.createElement("div");
-        chip.className = "seq-chip" + (i === highlightIdx ? " current" : "");
-        chip.innerHTML = `
-          <span>${i + 1}. ${b.name.split(" · ")[0]}</span>
-          <button type="button" class="chip-btn" data-move="-1" data-i="${i}">‹</button>
-          <button type="button" class="chip-btn" data-move="1" data-i="${i}">›</button>
-          <button type="button" class="chip-btn" data-del="${i}">×</button>
+        const pill = document.createElement("div");
+        pill.className = "seq-pill" + (i === highlightIdx ? " current" : "");
+        pill.innerHTML = `
+          <span>${b.name}</span>
+          <button type="button" class="mini-btn" data-move="-1" data-i="${i}" aria-label="Vor">‹</button>
+          <button type="button" class="mini-btn" data-move="1" data-i="${i}" aria-label="Zurück">›</button>
+          <button type="button" class="mini-btn" data-del="${i}" aria-label="Entfernen">×</button>
         `;
-        seqListEl.appendChild(chip);
+        seqListEl.appendChild(pill);
       });
 
       seqListEl.querySelectorAll("[data-move]").forEach((btn) => {
@@ -451,7 +585,6 @@
           renderSequence();
         });
       });
-
       seqListEl.querySelectorAll("[data-del]").forEach((btn) => {
         btn.addEventListener("click", () => {
           sequence.splice(Number(btn.dataset.del), 1);
@@ -463,11 +596,11 @@
     function updateBowlLabels() {
       const mul = Number(sustainEl.value) / 100;
       sustainVal.textContent = mul.toFixed(1) + "×";
-      document.querySelectorAll(".bowl-card").forEach((card) => {
+      document.querySelectorAll(".bowl").forEach((card) => {
         const b = BOWLS.find((x) => x.id === card.dataset.id);
         if (!b) return;
-        const meta = card.querySelector(".bowl-meta");
-        if (meta) meta.textContent = `${b.freq.toFixed(1)} Hz · Ausklang ~${Math.round(b.decay * mul)}s`;
+        const sub = card.querySelector(".bowl-sub");
+        if (sub) sub.textContent = `${b.freq.toFixed(0)} Hz · ~${Math.round(b.decay * mul)}s`;
       });
     }
 
@@ -478,7 +611,7 @@
       groups.forEach((g) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "filter-btn" + (g === activeFilter ? " active" : "");
+        b.className = "pill" + (g === activeFilter ? " active" : "");
         b.textContent = g === "ALL" ? "Alle" : g;
         b.addEventListener("click", () => {
           activeFilter = g;
@@ -495,19 +628,19 @@
       grid.innerHTML = "";
       list.forEach((b) => {
         const card = document.createElement("div");
-        card.className = "bowl-card";
+        card.className = "bowl";
         card.dataset.id = b.id;
         card.innerHTML = `
-          <button type="button" class="bowl-play">
-            <span class="bowl-name">${b.name}</span>
-            <span class="bowl-meta">${b.freq.toFixed(1)} Hz · Ausklang ~${Math.round(b.decay * mul)}s</span>
+          <button type="button" class="bowl-trigger">
+            <span class="bowl-title">${b.name}</span>
+            <span class="bowl-sub">${b.freq.toFixed(0)} Hz · ~${Math.round(b.decay * mul)}s</span>
           </button>
-          <div class="bowl-actions">
-            <button type="button" class="small add-btn">+ Reihe</button>
+          <div class="bowl-foot">
+            <button type="button" class="add-pill">+ Folge</button>
           </div>
         `;
-        card.querySelector(".bowl-play").addEventListener("click", () => strikeBowl(b.id));
-        card.querySelector(".add-btn").addEventListener("click", () => {
+        card.querySelector(".bowl-trigger").addEventListener("click", () => strikeBowl(b.id));
+        card.querySelector(".add-pill").addEventListener("click", () => {
           sequence.push(b.id);
           renderSequence();
         });
@@ -524,7 +657,7 @@
       const sel = document.getElementById("savedSelect");
       const map = getSavedMap();
       const prev = sel.value;
-      sel.innerHTML = '<option value="">Gespeicherte Reihen…</option>';
+      sel.innerHTML = '<option value="">Gespeicherte Folgen…</option>';
       Object.keys(map).sort().forEach((name) => {
         const opt = document.createElement("option");
         opt.value = name;
@@ -536,7 +669,7 @@
 
     document.getElementById("saveSeqBtn").addEventListener("click", () => {
       const inp = document.getElementById("saveName");
-      const name = (inp.value || "").trim() || ("Runde " + (Object.keys(getSavedMap()).length + 1));
+      const name = (inp.value || "").trim() || ("Folge " + (Object.keys(getSavedMap()).length + 1));
       if (!sequence.length) return;
       const map = getSavedMap();
       map[name] = [...sequence];
@@ -562,120 +695,3 @@
       delete map[name];
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
       refreshSavedSelect();
-    });
-
-    document.getElementById("loadPresetBtn").addEventListener("click", () => {
-      const key = document.getElementById("presetSelect").value;
-      sequence = [...(PRESETS[key] || PRESETS.opening)];
-      seqIndex = 0;
-      renderSequence();
-    });
-
-    document.getElementById("clearSeqBtn").addEventListener("click", () => {
-      stopAuto();
-      sequence = [];
-      seqIndex = 0;
-      renderSequence();
-    });
-
-    sustainEl.addEventListener("input", updateBowlLabels);
-    beatEl.addEventListener("input", () => { beatVal.textContent = beatEl.value + "%"; });
-    overtonesEl.addEventListener("input", () => { overtonesVal.textContent = overtonesEl.value + "%"; });
-    masterEl.addEventListener("input", () => {
-      const v = Number(masterEl.value) / 100;
-      masterVal.textContent = masterEl.value + "%";
-      if (ctx && masterGain) masterGain.gain.setTargetAtTime(v, ctx.currentTime, 0.08);
-    });
-
-    let progTimer = null;
-    const autoBtn = document.getElementById("autoBtn");
-    const stepSecEl = document.getElementById("stepSec");
-
-    function stopAuto() {
-      clearInterval(progTimer);
-      progTimer = null;
-      autoBtn.textContent = "Reihe Start";
-      autoBtn.classList.remove("active");
-      renderSequence(-1);
-    }
-
-    function runStep() {
-      if (!sequence.length) { stopAuto(); return; }
-      const idx = seqIndex % sequence.length;
-      renderSequence(idx);
-      strikeBowl(sequence[idx]);
-      seqIndex = (idx + 1) % sequence.length;
-    }
-
-    autoBtn.addEventListener("click", () => {
-      if (progTimer) { stopAuto(); return; }
-      if (!sequence.length) return;
-      ensureAudio();
-      seqIndex = 0;
-      autoBtn.textContent = "Reihe Stop";
-      autoBtn.classList.add("active");
-      runStep();
-      progTimer = setInterval(runStep, Number(stepSecEl.value) || 15000);
-    });
-
-    stepSecEl.addEventListener("change", () => {
-      if (!progTimer) return;
-      clearInterval(progTimer);
-      progTimer = setInterval(runStep, Number(stepSecEl.value) || 15000);
-    });
-
-    document.getElementById("fadeOutBtn").addEventListener("click", () => {
-      stopAuto();
-      if (!ctx || !masterGain) return;
-      const now = ctx.currentTime;
-      const target = Number(masterEl.value) / 100;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 8.0);
-      setTimeout(() => {
-        if (!ctx || !masterGain) return;
-        masterGain.gain.setValueAtTime(target, ctx.currentTime);
-        document.querySelectorAll(".bowl-card").forEach((c) => c.classList.remove("playing"));
-      }, 8200);
-    });
-
-    let sleepTimer = null;
-    let sleepSec = 0;
-    const timerReadout = document.getElementById("timerReadout");
-
-    function clearSleepTimer() {
-      clearInterval(sleepTimer);
-      sleepTimer = null;
-      sleepSec = 0;
-      timerReadout.textContent = "Timer: aus";
-      document.querySelectorAll("[data-min]").forEach((b) => b.classList.remove("active"));
-    }
-
-    document.querySelectorAll("[data-min]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        clearSleepTimer();
-        btn.classList.add("active");
-        sleepSec = Number(btn.dataset.min) * 60;
-        sleepTimer = setInterval(() => {
-          sleepSec -= 1;
-          if (sleepSec <= 0) {
-            clearSleepTimer();
-            document.getElementById("fadeOutBtn").click();
-            return;
-          }
-          const m = Math.floor(sleepSec / 60);
-          const s = sleepSec % 60;
-          timerReadout.textContent = `Timer: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        }, 1000);
-      });
-    });
-
-    document.getElementById("timerOff").addEventListener("click", clearSleepTimer);
-
-    buildFiltersAndBowls();
-    renderSequence();
-    refreshSavedSelect();
-    updateBowlLabels();
-  </script>
-</body>
-</html>

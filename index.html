@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Klangschalen · Stille &amp; Ausklang</title>
+  <title>Klangschalen · Stille &amp; Ausklang (24 Schalen)</title>
   <style>
     :root {
       --bg-top: #1a1917;
@@ -227,8 +227,8 @@
       gap: 3px;
       width: 100%;
     }
-    .bowl-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 400; color: var(--text); }
-    .bowl-sub { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bowl-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; font-weight: 400; color: var(--text); }
+    .bowl-sub { font-size: 0.77rem; color: var(--muted); font-variant-numeric: tabular-nums; }
     .bowl-foot { display: flex; justify-content: flex-end; }
     .add-pill { padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
   </style>
@@ -241,7 +241,7 @@
         <div id="auraCore" class="aura-core"></div>
       </div>
       <h1>Klangschalen</h1>
-      <div class="subtitle">Langzeit-Ausklang · Sanfte Schwebung · Ruhe-Timer</div>
+      <div class="subtitle">24 Schalen · Langzeit-Ausklang · Sanfte Schwebung</div>
       <div id="status" class="status-pill">
         <span class="status-dot"></span>
         <span id="statusText">Bereit zum Lauschen</span>
@@ -265,8 +265,8 @@
       <div class="controls">
         <div class="control">
           <span>Ausklang</span>
-          <input id="sustain" type="range" min="60" max="180" value="120" />
-          <span id="sustainVal" class="control-val">1.2×</span>
+          <input id="sustain" type="range" min="60" max="180" value="125" />
+          <span id="sustainVal" class="control-val">1.3×</span>
         </div>
         <div class="control">
           <span>Schwebung</span>
@@ -300,7 +300,9 @@
             <option value="opening">Ankommen</option>
             <option value="ground">Erdung</option>
             <option value="sleep">Schlaf-Drift</option>
-            <option value="chakra">Volle Runde</option>
+            <option value="deepNight">Tiefe Nacht</option>
+            <option value="bath">Klangbad</option>
+            <option value="chakra">8-Schalen-Kreis</option>
           </select>
           <button id="loadPresetBtn" class="ghost-soft" type="button">Übernehmen</button>
           <button id="clearSeqBtn" class="subtle-del" type="button">Leeren</button>
@@ -325,7 +327,7 @@
     <section class="card">
       <div class="card-head">
         <span class="card-title">Schalen</span>
-        <span id="shownCount" class="card-meta">10</span>
+        <span id="shownCount" class="card-meta">24</span>
       </div>
       <div id="filters" class="pills"></div>
       <div id="bowls" class="bowls"></div>
@@ -347,25 +349,48 @@
   <script>
     (function () {
       const BOWLS = [
-        { id: "c_root",   group: "Tief",  name: "Wurzel · C",      freq: 130.81, decay: 38 },
-        { id: "d_sac",    group: "Tief",  name: "Bronze · D",      freq: 146.83, decay: 36 },
-        { id: "e_sol",    group: "Tief",  name: "Tiefe Glocke · E", freq: 164.81, decay: 34 },
-        { id: "f_heart",  group: "Mitte", name: "Herz · F",        freq: 174.61, decay: 32 },
-        { id: "g_throat", group: "Mitte", name: "Raum · G",        freq: 196.00, decay: 31 },
-        { id: "a_third",  group: "Mitte", name: "Stirn · A",       freq: 220.00, decay: 30 },
-        { id: "b_crown",  group: "Hoch",  name: "Krone · H",       freq: 246.94, decay: 28 },
-        { id: "c5_sing",  group: "Hoch",  name: "Klang · C5",      freq: 261.63, decay: 27 },
-        { id: "d5_mist",  group: "Hoch",  name: "Nebel · D5",      freq: 293.66, decay: 25 },
-        { id: "g5_bell",  group: "Hoch",  name: "Schimmer · G5",   freq: 392.00, decay: 22 }
+        // Tief (Sub & Erdung)
+        { id: "c2_abyss",  group: "Tief",     name: "Abgrund · C2",    freq: 65.41,  decay: 44 },
+        { id: "f2_cave",   group: "Tief",     name: "Höhle · F2",      freq: 87.31,  decay: 43 },
+        { id: "g2_stone",  group: "Tief",     name: "Stein · G2",      freq: 98.00,  decay: 42 },
+        { id: "a2_drift",  group: "Tief",     name: "Tide · A2",       freq: 110.00, decay: 41 },
+        { id: "c_root",    group: "Tief",     name: "Wurzel · C3",     freq: 130.81, decay: 40 },
+        { id: "d_sac",     group: "Tief",     name: "Bronze · D3",     freq: 146.83, decay: 38 },
+
+        // Mitte (Körper & Raum)
+        { id: "e_sol",     group: "Mitte",    name: "Glocke · E3",     freq: 164.81, decay: 36 },
+        { id: "f_heart",   group: "Mitte",    name: "Herz · F3",       freq: 174.61, decay: 35 },
+        { id: "g_throat",  group: "Mitte",    name: "Raum · G3",       freq: 196.00, decay: 34 },
+        { id: "ab_velvet", group: "Mitte",    name: "Samt · Ab3",      freq: 207.65, decay: 33 },
+        { id: "a_third",   group: "Mitte",    name: "Stirn · A3",      freq: 220.00, decay: 32 },
+        { id: "bb_dusk",   group: "Mitte",    name: "Dämmer · Bb3",    freq: 233.08, decay: 31 },
+
+        // Hoch (Klarheit & Weite)
+        { id: "b_crown",   group: "Hoch",     name: "Krone · H3",      freq: 246.94, decay: 30 },
+        { id: "c5_sing",   group: "Hoch",     name: "Klang · C4",      freq: 261.63, decay: 29 },
+        { id: "d5_mist",   group: "Hoch",     name: "Nebel · D4",      freq: 293.66, decay: 28 },
+        { id: "eb_silk",   group: "Hoch",     name: "Seide · Eb4",     freq: 311.13, decay: 27 },
+        { id: "f5_air",    group: "Hoch",     name: "Luft · F4",       freq: 349.23, decay: 26 },
+        { id: "g5_bell",   group: "Hoch",     name: "Schimmer · G4",   freq: 392.00, decay: 25 },
+
+        // Kristall (Feine Spitzen)
+        { id: "a5_dew",    group: "Kristall", name: "Tau · A4",        freq: 440.00, decay: 24 },
+        { id: "c6_halo",   group: "Kristall", name: "Licht · C5",      freq: 523.25, decay: 23 },
+        { id: "d6_frost",  group: "Kristall", name: "Reif · D5",       freq: 587.33, decay: 22 },
+        { id: "e6_prism",  group: "Kristall", name: "Prisma · E5",     freq: 659.25, decay: 21 },
+        { id: "g6_star",   group: "Kristall", name: "Stern · G5",      freq: 783.99, decay: 19 },
+        { id: "a6_zenith", group: "Kristall", name: "Zenit · A5",      freq: 880.00, decay: 18 }
       ];
 
       const PRESETS = {
-        opening: ["c_root", "g_throat", "c5_sing"],
-        ground:  ["c_root", "d_sac", "e_sol", "f_heart"],
-        sleep:   ["c_root", "f_heart", "a_third", "g_throat"],
-        chakra:  ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown"]
+        opening:   ["c_root", "g_throat", "c5_sing"],
+        ground:    ["c2_abyss", "f2_cave", "c_root", "f_heart"],
+        sleep:     ["a2_drift", "f_heart", "a_third", "g_throat"],
+        deepNight: ["c2_abyss", "g2_stone", "d_sac", "ab_velvet", "c_root"],
+        bath:      ["c2_abyss", "c_root", "g_throat", "c5_sing", "a5_dew", "c6_halo"],
+        chakra:    ["c_root", "d_sac", "e_sol", "f_heart", "g_throat", "a_third", "b_crown", "c6_halo"]
       };
-      const STORAGE_KEY = "bowls_zen_sequences_v1";
+      const STORAGE_KEY = "bowls_zen_sequences_v2";
 
       let sequence = PRESETS.opening.slice();
       let activeFilter = "ALL";
@@ -412,10 +437,10 @@
           masterGain.gain.value = Number(masterEl.value) / 100;
 
           const convolver = ctx.createConvolver();
-          convolver.buffer = createReverbImpulse(ctx, 7.2, 2.1);
+          convolver.buffer = createReverbImpulse(ctx, 7.5, 2.1);
 
           const reverbWet = ctx.createGain();
-          reverbWet.gain.value = 0.52;
+          reverbWet.gain.value = 0.54;
 
           bowlBus = ctx.createGain();
           bowlBus.gain.value = 0.85;
@@ -465,12 +490,13 @@
         const overAmt = Number(overtonesEl.value) / 100;
         const baseDecay = bowl.decay * sustainMul;
 
+        const isCrystal = bowl.group === "Kristall";
         const partials = [
-          { ratio: 1.00,  amp: 0.22, decayMul: 1.00, detuneHz: 0 },
-          { ratio: 1.00,  amp: 0.17, decayMul: 0.94, detuneHz: 0.35 + beatAmt * 1.9 },
-          { ratio: 2.00,  amp: 0.07 * (0.25 + overAmt), decayMul: 0.42, detuneHz: -0.5 },
-          { ratio: 2.756, amp: 0.05 * overAmt, decayMul: 0.22, detuneHz: 0.7 },
-          { ratio: 4.07,  amp: 0.02 * overAmt, decayMul: 0.12, detuneHz: -1.1 }
+          { ratio: 1.00,  amp: isCrystal ? 0.16 : 0.22, decayMul: 1.00, detuneHz: 0 },
+          { ratio: 1.00,  amp: isCrystal ? 0.12 : 0.17, decayMul: 0.94, detuneHz: 0.35 + beatAmt * 1.9 },
+          { ratio: 2.00,  amp: 0.065 * (0.25 + overAmt), decayMul: 0.42, detuneHz: -0.5 },
+          { ratio: 2.756, amp: (isCrystal ? 0.03 : 0.05) * overAmt, decayMul: 0.22, detuneHz: 0.7 },
+          { ratio: 4.07,  amp: (isCrystal ? 0.012 : 0.02) * overAmt, decayMul: 0.12, detuneHz: -1.1 }
         ];
 
         partials.forEach((p, idx) => {
@@ -547,14 +573,14 @@
       }
 
       function buildFiltersAndBowls() {
-        const groups = ["ALL", "Tief", "Mitte", "Hoch"];
+        const groups = ["ALL", "Tief", "Mitte", "Hoch", "Kristall"];
         const filtersEl = document.getElementById("filters");
         filtersEl.innerHTML = "";
         groups.forEach((g) => {
           const b = document.createElement("button");
           b.type = "button";
           b.className = "pill" + (g === activeFilter ? " active" : "");
-          b.textContent = g === "ALL" ? "Alle" : g;
+          b.textContent = g === "ALL" ? "Alle (24)" : g;
           b.addEventListener("click", () => {
             activeFilter = g;
             buildFiltersAndBowls();
